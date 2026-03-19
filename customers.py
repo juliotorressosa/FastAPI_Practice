@@ -3,6 +3,6 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
-@app.get("/home")
+@app.get("/")
 async def home():
     return ('Welcome page')
