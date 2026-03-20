@@ -45,3 +45,24 @@ async def create_customer(db:db_dependency, customer:CustomerCreate):
     db.commit()
     db.refresh(db_customer)
     return db_customer
+
+@router.put("/update/{customer_id}", response_model=CustomerResponse)
+async def update_customer(customer_id:uuid.UUID,customer:CustomerCreate, db:db_dependency):
+    customer_edit=db.query(Customers).filter(Customers.id==customer_id).first()
+    
+    customer_edit.first_name = customer.first_name
+    customer_edit.last_name  = customer.last_name
+    customer_edit.email      = customer.email
+    customer_edit.phone      = customer.phone
+    customer_edit.address    = customer.address
+    
+    db.commit()
+    db.refresh(customer_edit)
+    return customer_edit
+
+@router.delete("/{customer_id}")
+async def delete_customer(db:db_dependency,customer_id:uuid.UUID):
+    customer_to_delete = db.query(Customers).filter(Customers.id==customer_id).first()
+    db.query(Customers).filter()
+    db.query(Customers).filter().delete()
+    db.commit()
