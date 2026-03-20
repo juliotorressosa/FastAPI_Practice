@@ -1,11 +1,12 @@
-### Connects to the PostgreSQL database "Practice_project"
-
+### Connects to the PostgreSQL database "shop_db"
+import os
+from dotenv import load_dotenv
 from sqlalchemy.orm import sessionmaker,declarative_base
 from sqlalchemy import create_engine
 
+load_dotenv()
 
-
-SQLALCHEMY_DATABASE_URL = 'postgresql://postgres:admin1234@localhost/practice_project'
+SQLALCHEMY_DATABASE_URL = os.getenv('DATABASE_URL')
 engine = create_engine(SQLALCHEMY_DATABASE_URL)
 
 SessionLocal = sessionmaker(autocommit=False,autoflush=False,bind=engine)
